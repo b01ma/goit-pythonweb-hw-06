@@ -65,7 +65,7 @@ def select_7(group_id: int, subject_id: int):
         stmt = (
             select(Student.fullname, Grade.grade, Grade.grade_date)
             .join(Grade, Grade.student_id == Student.id)
-            .where(Student.group_id == group_id).where(Grade.subject_id == subject_id) 
+            .where((Student.group_id == group_id) & (Grade.subject_id == subject_id))
             .order_by(Student.fullname, Grade.grade_date)
         )
         return session.execute(stmt).all()
@@ -98,7 +98,7 @@ def select_10(student_id: int, teacher_id: int):
         stmt = (
             select(Subject.name)
             .join(Grade, Grade.subject_id == Subject.id)
-            .where(Grade.student_id == student_id).where(Subject.teacher_id == teacher_id)
+            .where((Grade.student_id == student_id) & (Subject.teacher_id == teacher_id))
             .distinct()
             .order_by(Subject.name)
         )

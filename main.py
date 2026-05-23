@@ -1,9 +1,6 @@
-from app.db import Base, engine
-
-
-def create_tables() -> None:
-    Base.metadata.create_all(bind=engine)
-
+# Note: Use Alembic migrations instead of create_tables()
+# Run: python -m alembic upgrade head
+# This file is kept for reference but should not be used with Alembic.
 
 if __name__ == "__main__":
-    create_tables()
+    print("Use 'python -m alembic upgrade head' to create tables.")
